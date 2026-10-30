@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #1C2733;
+  --color-slate: #52606D;
+  --color-canvas: #EEF1F4;
+  --color-paper: #FFFFFF;
+  --color-rule: #D3DAE1;
+  --color-teal: #1B5E73;
+  --color-teal-hover: #144656;
+  --color-amber: #B26A00;
+  --color-brick: #A3362B;
+  --color-moss: #2D7355;
+  --color-bluegrey: #4A6B82;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Tabular numerals for timestamps, case IDs, counts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visibility for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 1px;
+}
+
+/* Scrollbar styling - quiet and restrained */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-rule);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate);
+}

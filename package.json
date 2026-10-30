@@ -1,0 +1,25 @@
+{
+  "name": "caselink-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CaseLink AI - AICTE Cross-Bureau Case Monitoring & Pre-Action Conflict Prevention",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "db:start": "node scripts/db-start.js",
+    "dev": "concurrently -n \"api,web\" -c \"teal,blue\" \"npm run dev --workspace=server\" \"npm run dev --workspace=web\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:web": "npm run dev --workspace=web",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:server": "npm run test --workspace=server",
+    "seed": "npm run seed --workspace=server",
+    "verify": "npm run db:start && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
